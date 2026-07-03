@@ -42,6 +42,16 @@ When a `.jsx` file is opened, the app:
 - macOS only (AppleScript + LaunchServices + ad-hoc signing).
 - If a specific `.jsx` keeps an old handler: right-click → *Open With* → *JSX Opener* → *Change All*.
 
+## Security
+
+This tool is deliberately small (~330 lines, 7 files) so it can be fully audited in a few minutes. A few things worth knowing:
+
+- **No network calls, no telemetry.** The app never phones home. It only loads pinned versions of React, Babel and Tailwind from public CDNs.
+- **No opaque binary.** The `.app` is rebuilt from source by `install.sh` — nothing is shipped pre-compiled.
+- **Confined writes.** Generated HTML goes only to `~/Library/Caches/JSXOpener/`; nothing else on disk is touched.
+- **Pinned dependencies.** Exact versions are used. React, Babel and ReactDOM are additionally verified via [Subresource Integrity](https://developer.mozilla.org/docs/Web/Security/Subresource_Integrity), so a compromised CDN cannot inject different code (the browser rejects any mismatched bytes). Tailwind is version-pinned on its official JIT CDN, which does not support CORS/SRI.
+- **Honest caveat.** By design this runs the JSX you open. It executes whatever is in that file — so only open `.jsx` files you trust, exactly as you would with any script.
+
 ## Requirements (present on a standard macOS)
 
 `osacompile`, `PlistBuddy`, `codesign`, `lsregister`, `python3`, `swiftc` (Xcode Command Line Tools — run `xcode-select --install` if missing).
