@@ -2,7 +2,7 @@
 
 ## Why jsx-opener-mac?
 
-Claude and Claude Code generate a lot of `.jsx` files as prototypes. But once one is downloaded on your Mac, you don't know how to open it easily — double-clicking it does nothing useful.
+Claude and Claude Code generate a lot of `.jsx` files as prototypes. But once one is downloaded on your Mac, you don't know how to open it easily ...
 
 ## What it does
 
