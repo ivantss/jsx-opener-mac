@@ -1,5 +1,11 @@
 # JSX Opener
 
+## Why jsx-opener-mac?
+
+Claude and Claude Code generate a lot of `.jsx` files as prototypes. But once one is downloaded on your Mac, you don't know how to open it easily — double-clicking it does nothing useful.
+
+## What it does
+
 Double-click a `.jsx` file → the React app it contains runs directly in a **tab of your default browser**. No wrapper UI, no build step, no Claude needed.
 
 macOS only.
